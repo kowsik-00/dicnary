@@ -1,0 +1,43 @@
+<%-include('partials/headerland')%>
+<div class="signupbox">
+    <div class="signup-rightbox">
+        <div class="signup-rightbox-inner">
+            <h2>Dictionary</h2>
+        <p>
+           Unlock the Power of Every Word.
+        </p>
+        <span>
+            “Learn, explore, and master words—one definition at a time.”
+        </span>
+        </div>
+        
+    </div>
+    <div class="signup-leftbox">
+        <form action="/signup" method="post">
+            <h2>
+                Create Your Account
+            </h2>
+            <p>Start your journey of discovery.</p>
+            <div class="signup-name">
+                <input type="text" name="fullName" placeholder="Full Name">
+            </div>
+            <div class="signup-email">
+                <input type="email" name="email" placeholder="Email Address">
+            </div>
+            <div class="signup-pass">
+                <input type="password" name="password" placeholder="Password">
+            </div>
+            <% if (errvalue) { %>
+                <p id="err" style="color: red;">You already have an account or password is not strong</p>
+            <% } %>            
+            <button type="submit">Create My Account</button>
+            <p id="signuptologin">Already have an account? <span id="signtolog">Log In</span></p>
+        </form>
+        
+    </div>
+    
+</div>
+
+
+<%-include('partials/footer')%>
+

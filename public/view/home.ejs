@@ -1,0 +1,56 @@
+
+ <%-include('partials/header')%>
+<main>
+    <div class="box">
+        <div class="getin">
+            <input type="text" placeholder="Enter the word to get the meaning">
+            <button id="search">Search</button>
+        </div>
+        <div class="boxInBox">
+            <h2 id="word">No word your search</h2>
+            <p id="wordmeaning"></p>
+        </div>
+    </div>
+    
+</main>
+
+<script>
+    let wordf=document.querySelector("#word");
+    let wordMean=document.querySelector("#wordmeaning");
+    let Search =document.querySelector("#search");
+    let inValue=document.querySelector("input");
+
+    async function f(input) {
+        wordf.style.color="lightGreen";
+        wordf.innerText="Loading...."
+        wordMean.innerText="";
+        const res = await fetch('/getData?value='+input)
+        const data = await res.json();
+        wordf.style.color="aliceblue";
+        if(!data.ok) showdata(data);
+
+    }
+
+    Search.addEventListener("click",()=>{
+        if (inValue.value.trim()=="") {
+        inValue.value="";
+            
+        }else{
+            f(inValue.value);
+        }
+    })
+    
+
+    function showdata(json) {
+            wordMean.innerText="";
+            wordf.innerText="Word : "+json.words;
+            if (json.meaning=="") {
+            wordMean.innerText="No meaning for the word";
+            } else {
+            wordMean.innerText=json.meaning;
+            }
+        
+    }
+</script>
+
+<%-include('partials/footer')%>

@@ -1,0 +1,40 @@
+<%-include('partials/headerland')%>
+<div class="signupbox">
+    <div class="signup-rightbox">
+        <div class="signup-rightbox-inner">
+            <h2>Dictionary</h2>
+        <p>
+            Welcome Back, Word Lover.
+        </p>
+        <span>
+            Continue your journey of discovery.
+        </span>
+        </div>
+        
+    </div>
+    <div class="signup-leftbox">
+        <form action="/login" method="post">
+            <h2>
+                Log In to Your Account
+            </h2>
+            <p>Enter your credentials to access your library.</p>
+            <div class="signup-email">
+                <input type="email" name="email" placeholder="Email Address">
+            </div>
+            <div class="signup-pass">
+                <input type="password" name="password" placeholder="Password">
+            </div>
+            <% if (errvalue) { %>
+                <p id="err" style="color: red;">Email or Password is wrong</p>
+            <% } %>
+            <button type="submit">Log In</button>
+            <p id="signuptologin">New to LexiDict ? <span id="logtosign">Sign Up</span></p>
+        </form>
+        
+    </div>
+    
+</div>
+
+
+<%-include('partials/footer')%>
+

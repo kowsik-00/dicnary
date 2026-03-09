@@ -1,0 +1,327 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    width: 100%;
+    height: 54.5rem;
+    background-color: #0F0F23;
+}
+main{
+    padding-top: 5rem;
+    padding-bottom: 6rem;
+}
+nav{
+    position:fixed;
+    padding: 10px;
+    width: 100%;
+    top: 0;
+    background: #1A1A2E;
+    color: white;
+    display: flex;
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding:  15px 50px;
+    /* font-family: "Bebas Neue", sans-serif;
+    font-weight: 400;
+    font-style: normal; */
+    font-family: "Google Sans", sans-serif;
+    font-weight: 600;
+    font-style: normal;
+
+  
+}
+
+#nav{
+    position:fixed;
+    padding: 10px;
+    width: 100%;
+    top: 0;
+    background: #1A1A2E;
+    color: white;
+    display: flex;
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding:  15px 50px;
+    /* font-family: "Bebas Neue", sans-serif;
+    font-weight: 400;
+    font-style: normal; */
+    font-family: "Google Sans", sans-serif;
+    font-weight: 600;
+    font-style: normal;
+
+  
+}
+.title{
+    font-size: 1.8rem;
+
+}
+.titleheadland{
+    font-size: 1.8rem;
+}
+.fa-book-open{
+    color: aqua;
+    font-size: 1.7rem;
+}
+.a{
+    display: flex;
+    gap: 1rem;
+    font-size: 1.2rem;
+    font-family: "Bebas Neue", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+      
+      
+}
+a{
+    all: unset;
+    cursor: pointer;
+    color: white;
+    border-bottom: 2px solid transparent;
+
+}
+
+a:hover{
+    color: aqua;
+    border-bottom: 2px solid aqua;
+}
+
+footer{
+    background-color: #1A1A2E;
+    padding: 20px;
+    position: fixed;
+    width: 100%;
+    bottom: 0;
+    border-top: 2px solid aliceblue;
+}
+.app{
+    color: aliceblue;
+    font-size: 1.2rem;
+    font-family: "Bebas Neue", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    text-align: center;
+}
+.pages{
+    color: aqua;
+    font-family: "Google Sans", sans-serif;
+    font-weight: 500;
+    font-style: normal;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+}
+
+main{
+    color: aliceblue;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.box{
+    margin-top: 8rem;
+    background-color:#1A1A2E ;
+    border-right: 1px solid black;
+    border-left:5px solid aqua;
+    
+    /* box-shadow: -20px 5px 20px aqua; */
+    border-radius: 15px;
+    /* min-height: 5rem; */
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+input{
+    all: unset;
+    width: 25rem;
+    height: 1.5rem;
+    padding: 10px;
+    border-radius:15px  0 0 15px;
+    color: #0F0F23;
+    padding-left: 20px;
+    font-size: 1.1rem;
+    font-weight: 900;
+    font-family: "Google Sans", sans-serif;
+    background-color: aliceblue;
+    border-right: 0;
+}
+
+button{
+    all: unset;
+    width: 5rem;
+    text-align: center;
+    height: 1.5rem;
+    padding: 10px;
+    border-radius:0 15px 15px 0;
+    color: #0F0F23;
+    font-size: 1.1rem;
+    font-weight: 900;
+    border-left: 0;
+    font-family: "Google Sans", sans-serif;
+    background-color: aliceblue;
+}
+
+.boxInBox{
+    background-color:#0F0F23 ;
+    border-right: 1px solid black;
+    border-left:5px solid #B900FA;
+    border-radius: 15px;
+    /* min-height: 35rem; */
+    padding: 20px;
+    max-width: 30rem;
+}
+h2{
+    font-size: 2rem;
+    padding: 20px 0;
+    font-family: "Google Sans", sans-serif;
+}
+.boxInBox p{
+    font-size: 1.2rem;
+    padding: 20px 0;
+    font-family: "Google Sans", sans-serif;
+ 
+}
+
+.signupbox{
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    height: 100%;
+    /* gap: 2rem; */
+}
+
+.signup-rightbox{
+    background-image: url("https://imgs.search.brave.com/t9d5zcU0B081xjyLJaoSjlI3HP8kVD5hkOsYCUZERp8/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9jZG4u/cGl4YWJheS5jb20v/cGhvdG8vMjAxNS8w/MS8yNy8xNi8wMy9k/aWN0aW9uYXJ5LTYx/MzkxMF82NDAuanBn");
+    opacity: 0.8766;
+    z-index: -10;
+    width: 40rem;
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    /* opacity: .2 ; */
+    height: 90%;
+}
+.signup-rightbox-inner{
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+    background-color: rgba(240, 248, 255, 0.5);
+    /* backdrop-filter:inherit; */
+    height: 100%;
+    gap: 1rem;
+
+}
+.signup-rightbox-inner h2{
+    color: #0F0F23;
+    font-size: 3rem;
+    font-weight: 800;
+    text-shadow: 8px 8px 30px aliceblue;
+}
+.signup-rightbox-inner p{
+    color: aqua;
+    font-size: 3.8rem;
+    font-weight: 600;
+    text-align: center;
+    text-wrap: wrap;
+    padding:0 120px;
+    text-shadow: 3px 3px 10px #1A1A2E;
+}
+.signup-rightbox-inner span{
+    font-size: 1.2rem;
+}
+.signup-leftbox{
+    background-color: #1A1A2E;
+    border: 2px solid #fff;
+    color: aliceblue;
+    width: 25rem;
+    height: 37rem;
+    border-radius: 15px;
+    display: flex;
+    /* flex-direction: column; */
+    align-items: center;
+    justify-content: center;
+    /* padding: 2rem; */
+}
+
+.signup-leftbox form{
+    height: 37rem;
+    padding: 2rem;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-evenly;
+    gap: 1rem;
+
+}
+.signup-leftbox input{
+    border-radius: 5px;
+    width: 20rem;
+}
+.signup-leftbox button{
+    border-radius: 5px;
+    padding-right: 20px;
+    width: 20rem;
+    background-color: rgba(0, 255, 255, 0.756);
+    color: aliceblue;
+}
+.signup-leftbox h2{
+    padding:0 50px;
+    text-align: center;
+}
+
+.signup-leftbox p{
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-align: center;
+    color: #ffffffb3;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+}
+
+#signuptologin{
+    font-size: 1rem;
+    color: #fff;
+}
+
+#signuptologin span{
+    color: aqua;
+    cursor: pointer;
+}
+
+
+
+
+
+
+
+
+
+
+h1{
+    color: aliceblue;
+}
+
+@media (max-width: 320px) {
+    * {
+        font-size: 8px;
+    }
+}
+
+@media (min-width: 321px) and (max-width: 425px) {
+    * {
+        font-size: 10px;
+    }
+}
+
+@media (min-width: 426px) and (max-width: 768px) {
+    * {
+        font-size: 13px;
+    }
+}
