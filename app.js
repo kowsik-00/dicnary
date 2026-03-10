@@ -9,9 +9,10 @@ import jwt from 'jsonwebtoken';
 import cookieParser from 'cookie-parser';
 import valid from 'validator';
 
-const port =3002;
+const port = process.env.PORT || 3002;
 
 const app = express();
+app.set('trust proxy', 1);
 
 const __filename=fileURLToPath(import.meta.url);
 const __dirname=path.dirname(__filename);
@@ -36,7 +37,7 @@ function verifyJWT(req, res, next){
   }
 
   try {
-    const decoded = jwt.verify(token, "hi am kowsik");
+    const decoded = jwt.verify(token, process.env.JWT_SECRET || "hi am kowsik");
     req.user = decoded;
     next();
   } catch (err) {
@@ -53,8 +54,11 @@ app.get("/", (req, res) => {
     const sql = "SELECT * FROM users";
   
     db.query(sql, (err, results) => {
-      if (err) throw err;
-    res.send(results);
+      if (err) {
+        console.error("users query failed:", err.message);
+        return res.status(500).json({ error: "Database connection failed" });
+      }
+      res.send(results);
     });
   });
   
@@ -102,7 +106,8 @@ app.post('/login',(req,res)=>{
 
     db.query("select*from users where Email = ? and Password = ?",[email,password],(err,result)=>{
         if(err){
-            console.log(err);
+            console.error("login query failed:", err.message);
+            return res.redirect('/login?err=true');
         }else{
             if (result.length==0) {
                 console.log("User not defined");
@@ -119,7 +124,7 @@ app.post('/login',(req,res)=>{
                         email:value.email,
                         password:value.password
                     },
-                    "hi am kowsik",
+                    process.env.JWT_SECRET || "hi am kowsik",
                     {
                         expiresIn:"360s"
                     }
@@ -146,7 +151,8 @@ app.get('/getData',(req,res)=>{
     dbd.query(sql,[value], async (err, results) => {
       if (err) {
         
-        const response = await fetch('http://localhost:3002/api?value=' + value);
+        const baseUrl = `${req.protocol}://${req.get('host')}`;
+        const response = await fetch(`${baseUrl}/api?value=${encodeURIComponent(value || "")}`);
         const data = await response.json();
         let jsonvalue={
             words:data.word,
@@ -156,7 +162,8 @@ app.get('/getData',(req,res)=>{
       }
         else {
             if (results.length==0) {
-                const response = await fetch('http://localhost:3002/api?value=' + value);
+                const baseUrl = `${req.protocol}://${req.get('host')}`;
+                const response = await fetch(`${baseUrl}/api?value=${encodeURIComponent(value || "")}`);
                 const data = await response.json();
                 let jsonvalue={
                     words:data.word,
@@ -177,9 +184,13 @@ app.get('/getData',(req,res)=>{
 })
 
 
-app.listen(port,(err)=>{
-    if(err){
-        console.log("Error will happen in :"+err)
-    }
-    console.log("App running port is "+port)
-})
+if (!process.env.VERCEL) {
+    app.listen(port,(err)=>{
+        if(err){
+            console.log("Error will happen in :"+err)
+        }
+        console.log("App running port is "+port)
+    })
+}
+
+export default app;
